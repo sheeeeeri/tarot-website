@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
+/* ГЛОБАЛЬНЫЕ СТИЛИ - мистическая темная тема */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Основные цвета - темная мистическая палитра */
+  --background: #0f0f23;
+  --foreground: #e5e5e5;
+  --accent: #d4af37; /* золотой акцент */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  
+  /* Настраиваем шрифты */
+  --font-heading: var(--font-cinzel);
+  --font-body: var(--font-inter);
 }
 
 body {
-  background: var(--background);
+  background: linear-gradient(to bottom, #0f0f23, #1a1a2e);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), sans-serif;
+}
+
+/* Стили для заголовков - используем Cinzel */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-cinzel), serif;
+  font-weight: 600;
+}
+
+/* Плавная прокрутка */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Кастомный скроллбар для мистического вида */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f0f23;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b8941f;
 }
